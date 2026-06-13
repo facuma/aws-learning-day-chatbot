@@ -38,6 +38,14 @@ function setupEventListeners() {
             handleSend();
         }
     });
+
+    document.querySelectorAll('.quick-question').forEach((questionBtn) => {
+        questionBtn.addEventListener('click', () => {
+            if (isLoading) return;
+            messageInput.value = questionBtn.textContent.trim();
+            handleSend();
+        });
+    });
 }
 
 // Handle Connect
@@ -115,6 +123,7 @@ async function handleSend() {
     
     // Show loading
     isLoading = true;
+    setQuickQuestionsDisabled(true);
     const loadingId = addLoadingMessage();
     
     try {
@@ -136,6 +145,7 @@ async function handleSend() {
         console.error('Error:', error);
     } finally {
         isLoading = false;
+        setQuickQuestionsDisabled(false);
     }
 }
 
@@ -161,6 +171,12 @@ async function invokeAgent(input) {
 
     const data = await response.json();
     return data.response;
+}
+
+function setQuickQuestionsDisabled(disabled) {
+    document.querySelectorAll('.quick-question').forEach((questionBtn) => {
+        questionBtn.disabled = disabled;
+    });
 }
 
 // UI Helper Functions
