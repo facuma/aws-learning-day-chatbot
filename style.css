@@ -655,6 +655,30 @@ body::after {
     font-weight: 800;
 }
 
+.message-bubble.streaming::after {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 1.05em;
+    margin-left: 3px;
+    border-radius: 999px;
+    background: var(--aws);
+    vertical-align: -0.18em;
+    animation: stream-caret 0.8s steps(2, start) infinite;
+}
+
+@keyframes stream-caret {
+    0%,
+    45% {
+        opacity: 1;
+    }
+
+    46%,
+    100% {
+        opacity: 0;
+    }
+}
+
 .message-bubble.loading {
     padding: 17px 20px;
     background: rgba(13, 27, 45, 0.9);
